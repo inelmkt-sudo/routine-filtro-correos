@@ -4,7 +4,7 @@ Este Routine no necesita credenciales propias ni archivos `.env` con secretos. T
 
 1. **Outlook** — para leer los correos de la bandeja (`natalieaguirre@inelinc.com`, donde también llegan los del alias `marketing@inelinc.com`) y ponerle la categoría `Alertado` a los que ya se avisaron.
 2. **Microsoft Teams** — para enviar la alerta al grupo POD'S Operaciones (Nadie habla), con @menciones reales.
-3. **Excel** — para leer (nunca escribir) las hojas `INTAKE 2026`, `Masterclass INTAKE ` y `Testeos`.
+3. **Excel** — sobre `EXCEL_MAESTRO_MKT_LIMPIO.xlsx`: leer `AVANCE_PROGRAMAS`, `TESTEOS` y `MASTERCLASS`, y escribir **solo** el registro de testeos y masterclasses nuevos en `TESTEOS` y `MASTERCLASS`.
 
 ## Pasos para crear el Routine en claude.ai/code/routines
 
@@ -38,7 +38,10 @@ Este Routine no necesita credenciales propias ni archivos `.env` con secretos. T
      bloqueados o no tienen responsable asignado (ahí la acción es designarlo).
    - Destino único: el chat POD'S Operaciones (Nadie habla). Ningún otro grupo,
      ningún DM.
-   - El Excel es SOLO LECTURA. No escribas nada en él.
+   - Lee cada correo completo (OUTLOOK_GET_MESSAGE), no solo la vista previa.
+   - Excel Maestro: solo escribes el registro de testeos y masterclasses NUEVOS en
+     TESTEOS y MASTERCLASS (columnas de registro). Nada en otras hojas ni columnas AUTO.
+   - Responsable de testeos nuevos: turno Michael → Cesar → Geraldine → Renato.
    - La bandeja de Natalie no se altera: no marcar como leído, no mover, no
      borrar, no responder. La única escritura permitida en Outlook es agregar
      la categoría "Alertado" a un correo ya notificado.
